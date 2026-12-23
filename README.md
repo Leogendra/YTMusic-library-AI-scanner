@@ -30,19 +30,19 @@ python main.py --force # list artists with at least one AI vote
 Output:
 ```bash
 Analyzed 804 library tracks:
-  AI                 5
-  Tied votes         12
-  Human              484
-  Not in SoundProof  315
+  AI                  5
+  Tied votes          12
+  Human               484
+  No SoundProof votes 315
 ```
 
-The CSV report (`report.csv`) lists the tracks having an artist with `AI votes >= human votes`.  
+The CSV report (`report.csv`) lists the tracks having an artist with at least one AI vote and `AI votes >= human votes`.  
 
 You can use the `--delete` flag (/!\ **destructive**) to remove the tracks listed in `report.csv` from your YouTube Music library. It's recommended to review (and edit) the report before deleting any tracks.
 
-### Check the artists missing from SoundProof
+### Check the artists without SoundProof votes
 
-The artists marked as "Not in SoundProof" in the console report are not in the community database yet, so they cannot be flagged. You can help the project by voting for them with the [SoundProof extension](https://github.com/NuclearBlox/SoundProof-extension). The `--check` mode helps you to pick which artists deserve a look first:
+The artists marked as "No SoundProof votes" in the console report are not in the community database yet, or have no votes there, so they cannot be flagged. You can help the project by voting for them with the [SoundProof extension](https://github.com/NuclearBlox/SoundProof-extension). The `--check` mode helps you to pick which artists deserve a look first:
 
 ```bash
 python main.py --check

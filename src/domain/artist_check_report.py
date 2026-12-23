@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class ArtistCheckReport:
-    """Outcome of the check of the release years of the artists missing from SoundProof."""
+    """Outcome of the check of the release years of the artists without SoundProof votes."""
 
     # Ranked from the most suspicious artist to the least suspicious one.
     checked_artists: tuple[CheckedArtist, ...]

@@ -22,8 +22,9 @@ def classify_artist(entry: SoundProofArtist | None) -> ArtistStatus:
     """Classify an artist from its SoundProof votes.
 
     The precomputed "votes" field of the dump is ignored because it does not always equal ai_votes - human_votes.
+    An artist in the database without any vote is as unknown as an artist missing from it.
     """
-    if entry is None:
+    if entry is None or entry.ai_votes == entry.human_votes == 0:
         return ArtistStatus.UNKNOWN
     elif entry.ai_votes > entry.human_votes:
         return ArtistStatus.AI
@@ -65,7 +66,7 @@ def select_flagged_tracks(verdicts: Iterable[TrackVerdict], include_outvoted_art
 
 
 def select_unknown_artists(verdicts: Iterable[TrackVerdict]) -> list[TrackArtist]:
-    """List once each artist of the tracks missing from the database, ignoring the artists featured on a known track.
+    """List once each artist of the tracks without any SoundProof vote, ignoring the artists featured on a known track.
 
     Artists are deduplicated by channel id, or by normalized name when they have no artist page.
     """

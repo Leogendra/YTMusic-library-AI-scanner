@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class CheckedArtist:
-    """An artist missing from SoundProof, with the statistics of its releases."""
+    """An artist without SoundProof votes, with the statistics of its releases."""
 
     name: str
     channel_id: str

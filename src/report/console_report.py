@@ -6,7 +6,7 @@ _SUMMARY_LABELS: dict[ArtistStatus, str] = {
     ArtistStatus.AI: "AI",
     ArtistStatus.TIE: "Tied votes",
     ArtistStatus.HUMAN: "Human",
-    ArtistStatus.UNKNOWN: "Not in SoundProof",
+    ArtistStatus.UNKNOWN: "No SoundProof votes",
 }
 
 
@@ -16,5 +16,5 @@ def render_console_report(verdicts: list[TrackVerdict]) -> str:
     """Render a summary of the analysis."""
     counts = Counter(verdict.status for verdict in verdicts)
     lines = [f"Analyzed {len(verdicts)} library tracks:"]
-    lines.extend(f"  {label:<18} {counts[status]}" for status, label in _SUMMARY_LABELS.items())
+    lines.extend(f"  {label:<19} {counts[status]}" for status, label in _SUMMARY_LABELS.items())
     return "\n".join(lines)

@@ -65,7 +65,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     mode_group.add_argument(
         "--check",
         action="store_true",
-        help="Rank the library artists missing from SoundProof by the year of their first release, then by their number of releases over the last two years, so that the newest artists publishing the most come first.",
+        help="Rank the library artists without SoundProof votes by the year of their first release, then by their number of releases over the last two years, so that the newest artists publishing the most come first.",
     )
     parser.add_argument(
         "--cache-dir",
@@ -128,7 +128,7 @@ def check_unknown_artists(options: argparse.Namespace) -> None:
     unknown_artists = select_unknown_artists(analyze_user_library(options, client))
     release_source = ArtistReleaseCache(YTMusicArtistReleases(client), options.cache_dir / RELEASE_CACHE_FILE, options.refresh)
     print()
-    print(f"Fetching the releases of {len(unknown_artists)} artists missing from SoundProof...")
+    print(f"Fetching the releases of {len(unknown_artists)} artists without SoundProof votes...")
     check_report = check_artists(unknown_artists, release_source, date.today().year, print_progress)
     write_check_report(check_report.checked_artists, options.output)
     print_check_summary(check_report, options.output)
